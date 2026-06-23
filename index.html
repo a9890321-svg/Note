@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>筆記本</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" data-notes-app>
+      <aside class="sidebar" aria-label="筆記列表">
+        <header class="sidebar-header">
+          <div>
+            <p class="eyebrow">Notes</p>
+            <h1>筆記本</h1>
+          </div>
+          <button class="icon-button primary" type="button" data-action="new" aria-label="新增筆記" title="新增筆記">
+            +
+          </button>
+        </header>
+
+        <label class="search-box">
+          <span>搜尋</span>
+          <input type="search" data-search placeholder="輸入標題或內容" autocomplete="off" />
+        </label>
+
+        <div class="note-count" data-note-count aria-live="polite"></div>
+        <nav class="note-list" data-note-list aria-label="所有筆記"></nav>
+      </aside>
+
+      <section class="editor-pane" aria-label="筆記內容">
+        <header class="editor-toolbar">
+          <div class="status-block">
+            <span class="save-status" data-save-status>已儲存</span>
+            <span class="updated-at" data-updated-at></span>
+          </div>
+          <button class="danger-button" type="button" data-action="delete">刪除</button>
+        </header>
+
+        <article class="editor" data-editor>
+          <input class="title-input" data-title placeholder="未命名筆記" aria-label="筆記標題" />
+          <textarea class="content-input" data-content placeholder="開始寫下想法..." aria-label="筆記內容"></textarea>
+        </article>
+
+        <section class="empty-state" data-empty-state hidden>
+          <h2>還沒有筆記</h2>
+          <p>新增一則筆記後，內容會自動儲存在這台電腦的瀏覽器中。</p>
+          <button class="primary-action" type="button" data-action="new-empty">新增第一則筆記</button>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+      window.NotesApp.initApp(document.querySelector("[data-notes-app]"));
+    </script>
+  </body>
+</html>
